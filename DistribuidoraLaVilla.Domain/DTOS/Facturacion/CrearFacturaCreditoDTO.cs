@@ -8,5 +8,6 @@ namespace DistribuidoraLaVilla.Domain.DTOS.Facturacion
         public int MetodoPago { get; set; }
         public int? DiasCredito { get; set; }
         public List<CrearDetalleFacturaDTO> Detalles { get; set; } = new();
+        public string? Observaciones { get; set; }
     }
 }

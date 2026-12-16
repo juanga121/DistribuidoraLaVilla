@@ -38,6 +38,7 @@ namespace DistribuidoraLaVilla.Domain.DTOS.Facturacion
 
         public string? CajeroNombre { get; set; }
         public string? MensajePie { get; set; }
+        public string? Observaciones { get; set; }
     }
 
     /// <summary>

@@ -785,6 +785,11 @@ namespace DistribuidoraLaVilla.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("metodo_pago");
 
+                    b.Property<string>("Observaciones")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("observaciones");
+
                     b.Property<int?>("TipoFactura")
                         .HasColumnType("int")
                         .HasColumnName("tipo_factura");

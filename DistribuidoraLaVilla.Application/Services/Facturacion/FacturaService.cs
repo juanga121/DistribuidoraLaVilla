@@ -62,7 +62,8 @@ namespace DistribuidoraLaVilla.Application.Services.Facturacion
                 solicitud.MetodoPago,
                 solicitud.Detalles,
                 TipoFacturaEnum.Contado,
-                null);
+                null,
+                solicitud.Observaciones);
         }
 
         public async Task<FacturaResponseDTO> CrearFacturaCreditoAsync(CrearFacturaCreditoDTO solicitud)
@@ -146,7 +147,8 @@ namespace DistribuidoraLaVilla.Application.Services.Facturacion
                 solicitud.MetodoPago,
                 solicitud.Detalles,
                 TipoFacturaEnum.Credito,
-                diasCredito);
+                diasCredito,
+                solicitud.Observaciones);
         }
 
         public async Task<List<FacturaEntity>> ObtenerFacturasAsync()
@@ -223,7 +225,8 @@ namespace DistribuidoraLaVilla.Application.Services.Facturacion
                 dto.FormaPago,  // metodoPago = formaPago para POS
                 detalles,
                 TipoFacturaEnum.Contado,
-                null             // sin crédito
+                null,            // sin crédito
+                null             // POS sales carry no notes
             );
 
             if (!resultado.Exitoso)
@@ -313,7 +316,8 @@ namespace DistribuidoraLaVilla.Application.Services.Facturacion
             int metodoPago,
             List<CrearDetalleFacturaDTO> detalles,
             TipoFacturaEnum tipoFactura,
-            int? diasCredito)
+            int? diasCredito,
+            string? observaciones)
         {
             var cliente = await _clienteRepository.FindByIdAsync(idCliente);
             if (cliente == null)
@@ -422,7 +426,8 @@ namespace DistribuidoraLaVilla.Application.Services.Facturacion
                     FormaPago = formaPago,
                     MetodoPago = metodoPago,
                     Total = totalFactura,
-                    Estado = 1
+                    Estado = 1,
+                    Observaciones = observaciones
                 };
 
                 await _facturaRepository.CreateAsync(factura);
@@ -560,7 +565,8 @@ namespace DistribuidoraLaVilla.Application.Services.Facturacion
                 Total = factura.Total ?? subtotal,
                 TotalEnLetras = null,
                 CajeroNombre = cajeroNombre,
-                MensajePie = "Gracias por su compra"
+                MensajePie = "Gracias por su compra",
+                Observaciones = factura.Observaciones
             };
         }
 

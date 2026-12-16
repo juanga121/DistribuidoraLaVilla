@@ -34,5 +34,9 @@ namespace DistribuidoraLaVilla.Domain.Entities.Facturacion
 
         [Column("estado")]
         public int? Estado { get; set; }
+
+        [StringLength(500)]
+        [Column("observaciones")]
+        public string? Observaciones { get; set; }
     }
 }
